@@ -200,7 +200,7 @@ body.drawer-open{overflow:hidden}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--espresso)}
 .hero-media{position:absolute;inset:0}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transform:translate3d(0,var(--py,0px),0) scale(1.09);will-change:transform}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.58) 0%,rgba(20,15,12,.22) 30%,rgba(20,15,12,.46) 62%,rgba(17,13,10,.9) 100%),radial-gradient(ellipse at 18% 52%,rgba(20,15,12,.42),transparent 62%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.66) 0%,rgba(20,15,12,.25) 22%,rgba(20,15,12,.46) 50%,rgba(20,15,12,.7) 73%,rgba(17,13,10,.95) 100%),linear-gradient(90deg,rgba(17,13,10,.54) 0%,rgba(17,13,10,.28) 32%,rgba(17,13,10,0) 60%),radial-gradient(ellipse at 18% 60%,rgba(20,15,12,.38),transparent 66%)}
 .mist-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.92}
 .hero-watermark{position:absolute;right:-3%;top:17%;z-index:1;font-family:var(--serif);font-style:italic;font-size:clamp(5rem,15vw,15rem);line-height:1;color:rgba(255,255,255,.055);pointer-events:none;white-space:nowrap;user-select:none}
 .hero-content{position:relative;z-index:2;padding-top:150px;padding-bottom:34px}
@@ -209,9 +209,11 @@ body.drawer-open{overflow:hidden}
 .hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.55rem,6vw,5.3rem);line-height:1.16;letter-spacing:-.025em;margin:24px 0 26px;text-shadow:0 12px 40px rgba(15,10,8,.35)}
 .hero-title .hero-line{display:block}
 .hero-title .accent{color:var(--brass-light)}
-.hero-sub{max-width:590px;font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.88;font-weight:300;color:rgba(250,247,242,.86)}
+.hero-sub{max-width:590px;font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.88;font-weight:300;color:rgba(250,247,242,.93);text-shadow:0 2px 14px rgba(15,10,8,.62)}
+.hero-cta .btn-ghost{background:rgba(20,15,12,.24);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-cta .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding-top:24px;padding-bottom:30px;border-top:1px solid rgba(250,247,242,.2);font-size:.76rem;letter-spacing:.06em;color:rgba(250,247,242,.76)}
+.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding-top:24px;padding-bottom:30px;border-top:1px solid rgba(250,247,242,.24);font-size:.76rem;letter-spacing:.06em;color:rgba(250,247,242,.88);text-shadow:0 1px 10px rgba(15,10,8,.6)}
 .hero-bottom span{display:inline-flex;align-items:center;gap:10px}
 .hero-bottom span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brass-light);flex:0 0 auto}
 .mist-toggle{position:absolute;top:104px;right:var(--pad);z-index:4;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(250,247,242,.28);border-radius:999px;background:rgba(20,15,12,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(250,247,242,.86);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,border-color .3s}
@@ -321,7 +323,9 @@ body.drawer-open{overflow:hidden}
 .menu-group-head span{font-size:.62rem;letter-spacing:.24em;color:var(--brass);text-transform:uppercase;white-space:nowrap}
 .menu-row{display:grid;grid-template-columns:1fr auto;column-gap:18px;row-gap:1px;padding:10px 0;align-items:baseline;border-bottom:1px solid rgba(36,30,27,.07)}
 .menu-row:last-of-type{border-bottom:0}
-.menu-name{font-size:.96rem;color:var(--ink);font-weight:400;line-height:1.5}
+.menu-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.96rem;color:var(--ink);font-weight:400;line-height:1.5}
+.menu-tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid rgba(181,150,99,.5);border-radius:999px;background:rgba(181,150,99,.11);color:#775A30;font-family:var(--sans);font-size:.66rem;font-weight:500;line-height:1.3;letter-spacing:.04em;white-space:nowrap}
+.menu-tag--forest{border-color:rgba(34,50,42,.34);background:rgba(34,50,42,.08);color:var(--forest)}
 .menu-meta{grid-column:1;font-size:.77rem;color:var(--taupe);line-height:1.5}
 .menu-price{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:.97rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .menu-note{margin:2px 0 4px;font-size:.78rem;line-height:1.65;color:var(--brass);display:flex;gap:8px}
@@ -492,6 +496,36 @@ body.drawer-open{overflow:hidden}
 .press-arrow{flex:0 0 auto;font-size:1rem;color:var(--brass);margin-top:8px;transition:transform .4s var(--ease)}
 .press-item:hover .press-arrow{transform:translate(3px,-3px)}
 
+/* Reviews (Naver Place) */
+.reviews{background:radial-gradient(760px 460px at 92% 4%,rgba(181,150,99,.14),transparent 66%),var(--ivory-2)}
+.reviews-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(16px,2.2vw,28px);align-items:stretch}
+.review-score{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--forest) 0%,var(--espresso) 86%);color:var(--ivory);padding:clamp(26px,3vw,42px);display:flex;flex-direction:column}
+.review-score::after{content:"”";position:absolute;right:14px;bottom:-34px;font-family:var(--serif);font-size:11rem;line-height:1;color:rgba(214,190,147,.14);pointer-events:none}
+.review-source{position:relative;z-index:1;display:flex;align-items:center;gap:9px;font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-light)}
+.naver-mark{width:21px;height:21px;border-radius:5px;background:#03C75A;color:#fff;font-family:var(--sans);font-weight:700;font-size:.76rem;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.score-main{position:relative;z-index:1;display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 16px;margin:22px 0 10px}
+.score-num{font-family:var(--serif);font-size:clamp(3.4rem,5.2vw,4.7rem);font-weight:400;line-height:.95;letter-spacing:-.02em;color:var(--ivory);font-variant-numeric:lining-nums tabular-nums}
+.score-num small{font-family:var(--sans);font-size:.24em;letter-spacing:.02em;color:rgba(250,247,242,.6);margin-left:6px;font-weight:400}
+.score-stars{font-size:.92rem;letter-spacing:.2em;color:var(--brass-light);padding-bottom:7px;line-height:1}
+.score-meta{position:relative;z-index:1;font-size:.8rem;line-height:1.78;color:rgba(250,247,242,.7)}
+.review-keywords{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 28px}
+.review-keywords li{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(250,247,242,.2);border-radius:999px;background:rgba(250,247,242,.055);font-size:.73rem;line-height:1.4;color:rgba(250,247,242,.88);letter-spacing:-.01em}
+.review-keywords li b{font-weight:500;color:var(--brass-light);font-variant-numeric:tabular-nums}
+.review-all-btn{position:relative;z-index:1;margin-top:auto;align-self:flex-start;padding:14px 22px;font-size:.82rem}
+.review-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.review-card{position:relative;display:flex;flex-direction:column;gap:13px;background:var(--paper);border:1px solid var(--hair);padding:clamp(20px,2.2vw,28px);transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
+.review-card:hover{transform:translateY(-4px);border-color:rgba(181,150,99,.55);box-shadow:0 26px 42px -28px rgba(36,30,27,.28)}
+.review-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.review-stars{font-size:.72rem;letter-spacing:.16em;color:var(--brass);line-height:1}
+.review-program{font-size:.64rem;letter-spacing:.02em;color:var(--ink-soft);border:1px solid var(--hair);border-radius:999px;background:var(--ivory);padding:4px 10px;line-height:1.4;white-space:nowrap}
+.review-quote{flex:1;font-family:var(--serif);font-size:clamp(.96rem,1.08vw,1.04rem);line-height:1.82;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.review-quote::before{content:"“";color:var(--brass);margin-right:1px;font-size:1.15em;line-height:0;vertical-align:-.05em}
+.review-quote::after{content:"”";color:var(--brass);margin-left:1px;font-size:1.15em;line-height:0;vertical-align:-.05em}
+.review-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-top:13px;border-top:1px solid var(--hair);font-size:.76rem;color:var(--taupe)}
+.review-meta strong{font-weight:500;color:var(--ink);letter-spacing:.01em}
+.review-meta span{font-size:.7rem;letter-spacing:.02em;white-space:nowrap}
+.review-foot{margin-top:16px;font-size:.72rem;line-height:1.7;color:var(--taupe);letter-spacing:.01em}
+
 /* FAQ */
 .faq{background:var(--ivory)}
 .faq-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
@@ -571,7 +605,7 @@ body.drawer-open{overflow:hidden}
   .header-inner{grid-template-columns:1fr auto}
   .brand{align-items:flex-start;text-align:left;justify-self:start}
   .menu-toggle{display:inline-flex}
-  .story-grid,.class-grid,.corp-top,.visit-grid,.press-grid,.quote-grid,.calc-grid,.classes-top{grid-template-columns:1fr}
+  .story-grid,.class-grid,.corp-top,.visit-grid,.press-grid,.quote-grid,.calc-grid,.classes-top,.reviews-grid{grid-template-columns:1fr}
   .class-media{max-width:520px}
   .story-media{max-width:520px}
   .calc-summary,.quote-preview{position:static}
@@ -582,6 +616,10 @@ body.drawer-open{overflow:hidden}
   .press-feature{min-height:400px}
 }
 @media (max-width:860px){
+  .hero-overlay{background:linear-gradient(180deg,rgba(20,15,12,.62) 0%,rgba(20,15,12,.44) 14%,rgba(20,15,12,.62) 30%,rgba(20,15,12,.8) 50%,rgba(20,15,12,.92) 74%,rgba(17,13,10,.97) 100%),radial-gradient(ellipse at 50% 62%,rgba(20,15,12,.32),transparent 72%)}
+  .hero-title{text-shadow:0 8px 30px rgba(15,10,8,.55)}
+  .hero-sub{color:rgba(250,247,242,.96);text-shadow:0 2px 12px rgba(15,10,8,.75)}
+  .hero-cta .btn-ghost{background:rgba(20,15,12,.38);border-color:rgba(255,255,255,.55)}
   .hero-content{padding-top:126px;padding-bottom:18px}
   .hero-bottom{flex-direction:column;align-items:flex-start;gap:6px;padding-top:16px;padding-bottom:92px}
   .mist-toggle{top:92px;right:16px;font-size:.62rem;padding:7px 12px}
@@ -594,6 +632,7 @@ body.drawer-open{overflow:hidden}
   .press-item{flex:1}
 }
 @media (max-width:760px){
+  .review-cards{grid-template-columns:1fr}
   .trust-grid{grid-template-columns:1fr}
   .trust-stat{border-left:0;padding-left:0;border-top:1px solid var(--hair-light)}
   .trust-stat:first-child{border-top:0}
@@ -618,6 +657,9 @@ body.drawer-open{overflow:hidden}
 }
 @media (max-width:520px){
   .hero-eyebrow{font-size:.6rem;letter-spacing:.22em;gap:10px}
+  .score-main{align-items:flex-start;flex-direction:column;gap:8px}
+  .review-all-btn{width:100%;justify-content:center}
+  .review-keywords{gap:6px}
   .hero-eyebrow::before{width:24px}
   .flow{grid-template-columns:1fr}
   .flow-step{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
@@ -681,6 +723,7 @@ body.drawer-open{overflow:hidden}
     <a href="#corporate" data-drawer-close>기업·기관 출강 <small>CORPORATE</small></a>
     <a href="#gifts" data-drawer-close>답례품 <small>GIFT</small></a>
     <a href="#press" data-drawer-close>방송·언론 <small>MEDIA</small></a>
+    <a href="#reviews" data-drawer-close>고객 후기 <small>REVIEWS</small></a>
     <a href="#faq" data-drawer-close>자주 묻는 질문 <small>FAQ</small></a>
     <a href="#visit" data-drawer-close>오시는 길 <small>VISIT</small></a>
   </nav>
@@ -889,12 +932,12 @@ body.drawer-open{overflow:hidden}
         <div class="menu-group">
           <div class="menu-group-head"><h3>셀프 체험</h3><span>Self Class</span></div>
           <div class="menu-row">
-            <div class="menu-name">셀프 향수 15ml</div>
+            <div class="menu-name">셀프 향수 15ml <span class="menu-tag">입문 추천</span></div>
             <div class="menu-meta">약 40분</div>
             <div class="menu-price">19,900원</div>
           </div>
           <div class="menu-row">
-            <div class="menu-name">셀프 테라리움 캔들</div>
+            <div class="menu-name">셀프 테라리움 캔들 <span class="menu-tag">인기 체험</span></div>
             <div class="menu-meta">약 50분</div>
             <div class="menu-price">19,900원</div>
           </div>
@@ -904,17 +947,17 @@ body.drawer-open{overflow:hidden}
         <div class="menu-group">
           <div class="menu-group-head"><h3>캔들·비누 만들기</h3><span>Candle &amp; Soap</span></div>
           <div class="menu-row">
-            <div class="menu-name">캔들 일반 체험</div>
+            <div class="menu-name">캔들 일반 체험 <span class="menu-tag">대표 체험</span></div>
             <div class="menu-meta">디자인별 · 작품에 따라 상이</div>
             <div class="menu-price">38,000원~</div>
           </div>
           <div class="menu-row">
-            <div class="menu-name">MP 비누</div>
+            <div class="menu-name">MP 비누 <span class="menu-tag menu-tag--forest">시그니처</span></div>
             <div class="menu-meta">작품에 따라 상이</div>
             <div class="menu-price">40,000원</div>
           </div>
           <div class="menu-row">
-            <div class="menu-name">화과자 비누</div>
+            <div class="menu-name">화과자 비누 <span class="menu-tag">선물 추천</span></div>
             <div class="menu-meta">작품에 따라 상이</div>
             <div class="menu-price">50,000원</div>
           </div>
@@ -933,7 +976,7 @@ body.drawer-open{overflow:hidden}
             <div class="menu-price">49,000원</div>
           </div>
           <div class="menu-row">
-            <div class="menu-name">MBTI 향수 · 30ml</div>
+            <div class="menu-name">MBTI 향수 · 30ml <span class="menu-tag">커플 추천</span></div>
             <div class="menu-meta">성향에 맞춰 고르는 조향 클래스</div>
             <div class="menu-price">40,000원</div>
           </div>
@@ -943,7 +986,7 @@ body.drawer-open{overflow:hidden}
             <div class="menu-price">50,000원</div>
           </div>
           <div class="menu-row">
-            <div class="menu-name">향수 + 핸드크림</div>
+            <div class="menu-name">향수 + 핸드크림 <span class="menu-tag">세트 추천</span></div>
             <div class="menu-meta">약 1시간</div>
             <div class="menu-price">50,000~60,000원</div>
           </div>
@@ -952,7 +995,7 @@ body.drawer-open{overflow:hidden}
         <div class="menu-group">
           <div class="menu-group-head"><h3>키즈 캔들·비누</h3><span>Kids · 6세 이상</span></div>
           <div class="menu-row">
-            <div class="menu-name">키즈 캔들·비누 체험</div>
+            <div class="menu-name">키즈 캔들·비누 체험 <span class="menu-tag menu-tag--forest">키즈 인기</span></div>
             <div class="menu-meta">만 6세 이상 참여 가능</div>
             <div class="menu-price">38,000원~</div>
           </div>
@@ -1386,11 +1429,47 @@ body.drawer-open{overflow:hidden}
   </div>
 </section>
 
+<!-- ============ REAL REVIEWS · NAVER PLACE ============ -->
+<!-- 리뷰 본문·별점·키워드·링크는 아래 #reviews-data JSON만 수정하면 이 섹션에 자동 반영됩니다. (실제 공개 리뷰만 기재) -->
+<section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+  <div class="container">
+    <header class="sec-head split" data-reveal>
+      <div>
+        <p class="eyebrow">07 — Guest Reviews</p>
+        <h2 class="sec-title" id="reviewsTitle">실제 방문자가 남긴<br>네이버 플레이스 후기</h2>
+      </div>
+      <p class="sec-desc">네이버 플레이스에 공개된 실제 방문자 리뷰와 평가를 그대로 담았습니다. 최신 후기와 방문자 사진은 네이버 플레이스에서 바로 확인하실 수 있습니다.</p>
+    </header>
+
+    <div class="reviews-grid" data-reveal>
+      <aside class="review-score" aria-label="네이버 플레이스 방문자 평점 요약">
+        <p class="review-source"><span class="naver-mark" aria-hidden="true">N</span> NAVER PLACE · 방문자 리뷰</p>
+        <div class="score-main">
+          <p class="score-num"><span id="reviewScore">4.95</span><small>/ 5.0</small></p>
+          <p class="score-stars" id="reviewStars" aria-hidden="true">★★★★★</p>
+        </div>
+        <p class="score-meta" id="reviewMeta">방문자 리뷰 300건 · 사진 리뷰 282건 · 블로그 리뷰 581건</p>
+        <ul class="review-keywords" id="reviewKeywords" aria-label="방문자가 많이 고른 키워드">
+          <li>친절해요 <b>225</b></li>
+          <li>원데이 클래스가 알차요 <b>214</b></li>
+          <li>초보자에게도 적합해요 <b>210</b></li>
+          <li>설명이 자세해요 <b>84</b></li>
+          <li>아이와 가기 좋아요 <b>75</b></li>
+          <li>시설이 깔끔해요 <b>72</b></li>
+        </ul>
+        <a class="btn btn-brass review-all-btn" id="reviewAllLink" href="https://map.naver.com/p/entry/place/37879750?placePath=%2Freview%3Ftab%3Dreview" target="_blank" rel="noopener">네이버 플레이스에서 리뷰 전체 보기 <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="review-cards" id="reviewCards"></div>
+    </div>
+    <p class="review-foot" data-reveal>출처: 네이버 플레이스 ‘라르크앙씨엘 원데이클래스 강남점’에 공개된 방문자 리뷰 중 일부입니다. (2026. 12. 29. 확인 기준 · 방문일 표기) 리뷰 수와 평점은 변동될 수 있으며, 전체 내용은 네이버 플레이스에서 확인해 주세요.</p>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="section faq" id="faq" aria-labelledby="faqTitle">
   <div class="container">
     <header class="sec-head center" data-reveal>
-      <p class="eyebrow center">07 — FAQ</p>
+      <p class="eyebrow center">08 — FAQ</p>
       <h2 class="sec-title" id="faqTitle">강남공방 자주 묻는 질문</h2>
       <p class="sec-desc">예약 전에 많이 찾는 키즈클래스, 참여 연령, 예약 인원, 가격, 주차, 커플데이트와 기업출강·답례품 정보를 확인하세요.</p>
     </header>
@@ -1519,7 +1598,7 @@ body.drawer-open{overflow:hidden}
 <section class="section visit" id="visit" aria-labelledby="visitTitle">
   <div class="container visit-grid">
     <div data-reveal>
-      <p class="eyebrow">08 — Visit Cheongdam</p>
+      <p class="eyebrow">09 — Visit Cheongdam</p>
       <h2 class="sec-title" id="visitTitle">강남 청담 공방<br>오시는 길</h2>
       <p class="sec-desc">개인 클래스는 네이버 예약을 이용하고, 당일 수업은 전화 또는 네이버 예약에서 별도 확인해 주세요. 예약 시간에 맞춰 여유 있게 방문해 주세요.</p>
       <dl class="visit-list">
@@ -1607,6 +1686,7 @@ body.drawer-open{overflow:hidden}
         <ul>
           <li><a href="#story">공방 이야기</a></li>
           <li><a href="#press">방송·언론</a></li>
+          <li><a href="#reviews">고객 후기</a></li>
           <li><a href="#visit">오시는 길</a></li>
           <li><a href="https://larcenciel.kr/terms.html" target="_blank" rel="noopener">이용약관</a></li>
           <li><a href="https://larcenciel.kr/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></li>
@@ -1659,6 +1739,71 @@ body.drawer-open{overflow:hidden}
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ REVIEWS DATA (네이버 플레이스 실제 공개 정보 · 확인일 2026-12-29) ============
+  · 라르크앙씨엘 원데이클래스 강남점 (네이버 플레이스 ID 37879750)의 공개 방문자 리뷰입니다.
+  · 가짜·지어낸 후기를 절대 넣지 마세요. 네이버 플레이스에서 확인한 실제 값만 갱신하세요.
+  · rating: 방문자 페이지에 표시된 평균 별점 / counts: 네이버가 공개한 집계
+  · keywords: "이런 점이 좋았어요" 키워드와 선택 인원 / reviews: 최신순 실제 리뷰 발췌(닉네임·방문일·수업명 그대로)
+  · 수정 후 상단 안내문의 확인일과 review-foot 날짜도 함께 갱신해 주세요.
+-->
+<script type="application/json" id="reviews-data">
+{
+  "source": {
+    "name": "네이버 플레이스 · 라르크앙씨엘 원데이클래스 강남점",
+    "placeId": "37879750",
+    "reviewUrl": "https://map.naver.com/p/entry/place/37879750?placePath=%2Freview%3Ftab%3Dreview",
+    "checkedAt": "2026-12-29"
+  },
+  "rating": 4.95,
+  "ratingMax": 5,
+  "counts": {
+    "visitorReviews": 300,
+    "textReviews": 294,
+    "photoReviews": 282,
+    "blogReviews": 581,
+    "ratingAuthors": 162
+  },
+  "keywords": [
+    { "label": "친절해요", "count": 225 },
+    { "label": "원데이 클래스가 알차요", "count": 214 },
+    { "label": "초보자에게도 적합해요", "count": 210 },
+    { "label": "설명이 자세해요", "count": 84 },
+    { "label": "아이와 가기 좋아요", "count": 75 },
+    { "label": "시설이 깔끔해요", "count": 72 }
+  ],
+  "reviews": [
+    {
+      "nickname": "crp****",
+      "date": "2026.12.26",
+      "program": "캔들 원데이클래스",
+      "rating": 5,
+      "text": "강남에 이런 공방이 있었네요! 너무 친절하시고 재료도 많아서 좋았어요~^^ 덕분에 소중한 친구랑 재미있는 시간 보내고 갑니당💕…"
+    },
+    {
+      "nickname": "나부랭이44",
+      "date": "2026.12.26",
+      "program": "키즈 어린이 캔들 비누 체험",
+      "rating": 5,
+      "text": "이번 크리스마스 연휴에 아이와 갔는데, 공방 분위기도 너무 좋고 선생님도 친절히 알려주셔서 즐겁고 이쁘게 비누만들기 했어요! 다음번엔 캔들만들기 수업 참여하려구요 추천합니다~!"
+    },
+    {
+      "nickname": "seoy****",
+      "date": "2026.12.25",
+      "program": "향수 만들기 체험",
+      "rating": 5,
+      "text": "오늘 너무 재미있었어요 너무 친절하시고 사진 찍을 시간도 되게 많이 주셨어요!! 향도 많아서 원하는 향으로 취향대로 만들 수 있습니다 완전 강추 드려요!!…"
+    },
+    {
+      "nickname": "깨진",
+      "date": "2026.12.25",
+      "program": "캔들 원데이클래스",
+      "rating": 5,
+      "text": "여자친구랑 데이트로 여기 신청했는데 진짜 돈 1도 안 아까울정도로 수업부터 제작, 퀄리티까지 모두 좋았습니다. 데이트 코스로 켜울철 캔들제작만한게 없을 것 같네요"
+    }
+  ]
+}
+</script>
 
 <script>
 (function(){
@@ -1761,6 +1906,51 @@ body.drawer-open{overflow:hidden}
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){ setDrawer(false); }
   });
+
+  /* ---------- Reviews (data-driven from #reviews-data) ---------- */
+  (function initReviews(){
+    var dataEl = document.getElementById('reviews-data');
+    if(!dataEl) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch(e){ return; }
+    function esc(s){
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+    function stars(n){
+      var full = Math.max(0, Math.min(5, Math.round(Number(n) || 5)));
+      return '★★★★★'.slice(0, full) + '☆☆☆☆☆'.slice(0, 5 - full);
+    }
+    var meta = document.getElementById('reviewMeta');
+    if(meta && data.counts){
+      var c = data.counts;
+      meta.textContent = '방문자 리뷰 ' + c.visitorReviews + '건 · 사진 리뷰 ' + c.photoReviews + '건 · 블로그 리뷰 ' + c.blogReviews + '건';
+    }
+    var score = document.getElementById('reviewScore');
+    if(score && data.rating != null){ score.textContent = (data.ratingMax && data.ratingMax !== 5) ? data.rating + ' / ' + data.ratingMax : String(data.rating); }
+    var scoreStars = document.getElementById('reviewStars');
+    if(scoreStars) scoreStars.textContent = stars(data.rating);
+    var kw = document.getElementById('reviewKeywords');
+    if(kw && data.keywords){
+      kw.innerHTML = data.keywords.map(function(k){
+        return '<li>' + esc(k.label) + ' <b>' + esc(k.count) + '</b></li>';
+      }).join('');
+    }
+    var allLink = document.getElementById('reviewAllLink');
+    if(allLink && data.source && data.source.reviewUrl){ allLink.href = data.source.reviewUrl; }
+    var cards = document.getElementById('reviewCards');
+    if(cards && data.reviews){
+      cards.innerHTML = data.reviews.map(function(r, i){
+        return '<article class="review-card" data-reveal style="--d:' + (i * 0.06).toFixed(2) + 's">' +
+          '<div class="review-card-top"><span class="review-stars" aria-label="별점 ' + esc(r.rating) + '점">' + stars(r.rating) + '</span>' +
+          '<span class="review-program">' + esc(r.program) + '</span></div>' +
+          '<p class="review-quote">' + esc(r.text) + '</p>' +
+          '<p class="review-meta"><strong>' + esc(r.nickname) + '</strong><span>' + esc(r.date) + ' 방문</span></p>' +
+          '</article>';
+      }).join('');
+    }
+  })();
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
