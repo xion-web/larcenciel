@@ -1,0 +1,12 @@
+# 로컬 검수·작업 산출물 (배포 대상 아님)
+_raw/
+qa_*.png
+*.py
+*.pyc
+__pycache__/
+*.json
+!vercel.json
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
