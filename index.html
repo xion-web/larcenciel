@@ -631,7 +631,13 @@ body.drawer-open{overflow:hidden}
   .ways-panel{flex:none;min-height:390px}
   .press-item{flex:1}
 }
+.mobile-more-wrap{display:none;margin-top:20px;text-align:center}
+.mobile-more-btn{width:100%;max-width:340px;padding:13px 20px;border:1px solid var(--brass);background:transparent;color:var(--ink);font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:background .25s,color .25s}
+.mobile-more-btn:hover{background:var(--brass);color:#fff}
 @media (max-width:760px){
+  .mobile-more-wrap{display:block}
+  .archive-grid.is-collapsed-mobile .case-card.is-mobile-hidden{display:none!important}
+  .reviews-cards.is-collapsed-mobile .review-card:nth-child(n+3){display:none!important}
   .review-cards{grid-template-columns:1fr}
   .trust-grid{grid-template-columns:1fr}
   .trust-stat{border-left:0;padding-left:0;border-top:1px solid var(--hair-light)}
@@ -1245,6 +1251,9 @@ body.drawer-open{overflow:hidden}
           <div class="case-media"><img src="photos/events/event-16.webp" alt="강남구 평생학습관 바다 캔들 단체수업 완성품" width="960" height="960" loading="lazy"></div>
           <div class="case-body"><span class="case-cat">공공기관 · 평생학습</span><h4 class="case-org">강남구 평생학습관</h4><p class="case-prog">바다 캔들 단체수업</p></div>
         </article>
+      </div>
+      <div class="mobile-more-wrap" id="archiveMoreWrap">
+        <button class="mobile-more-btn" id="archiveMoreBtn" type="button" aria-expanded="false">출강 사례 더 보기 (+8건)</button>
       </div>
     </div>
   </div>
@@ -2459,7 +2468,63 @@ body.drawer-open{overflow:hidden}
       }
     });
     if(filterCount) filterCount.textContent = (cat === 'all' ? '전체 ' : CAT_LABEL[cat] + ' ') + visible + '건';
+    if(typeof updateArchiveCollapse === 'function') updateArchiveCollapse();
   }
+  var archiveGridEl = document.getElementById('archiveGrid');
+  var archiveMoreWrap = document.getElementById('archiveMoreWrap');
+  var archiveMoreBtn = document.getElementById('archiveMoreBtn');
+  var archiveExpanded = false;
+  var MOBILE_ARCHIVE_LIMIT = 4;
+  function updateArchiveCollapse(){
+    if(!archiveGridEl || !archiveMoreWrap || !archiveMoreBtn) return;
+    var activeCards = caseCards.filter(function(c){ return !c.classList.contains('is-hidden'); });
+    var extra = Math.max(0, activeCards.length - MOBILE_ARCHIVE_LIMIT);
+    activeCards.forEach(function(c, idx){
+      c.classList.toggle('is-mobile-hidden', !archiveExpanded && idx >= MOBILE_ARCHIVE_LIMIT);
+    });
+    caseCards.forEach(function(c){
+      if(c.classList.contains('is-hidden')) c.classList.remove('is-mobile-hidden');
+    });
+    archiveGridEl.classList.toggle('is-collapsed-mobile', !archiveExpanded && extra > 0);
+    if(extra === 0){
+      archiveMoreWrap.style.display = 'none';
+    } else {
+      archiveMoreWrap.style.display = '';
+      archiveMoreBtn.setAttribute('aria-expanded', archiveExpanded ? 'true' : 'false');
+      archiveMoreBtn.textContent = archiveExpanded ? '출강 사례 접기' : ('출강 사례 더 보기 (+' + extra + '건)');
+    }
+  }
+  if(archiveMoreBtn){
+    archiveMoreBtn.addEventListener('click', function(){
+      archiveExpanded = !archiveExpanded;
+      updateArchiveCollapse();
+    });
+  }
+  updateArchiveCollapse();
+
+  /* Mobile reviews collapse */
+  (function initReviewsCollapse(){
+    var cardsWrap = document.querySelector('.reviews-cards');
+    if(!cardsWrap) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'mobile-more-wrap';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mobile-more-btn';
+    var expanded = false;
+    function sync(){
+      var total = cardsWrap.querySelectorAll('.review-card').length;
+      var extra = Math.max(0, total - 2);
+      cardsWrap.classList.toggle('is-collapsed-mobile', !expanded && extra > 0);
+      wrap.style.display = extra === 0 ? 'none' : '';
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? '후기 접기' : ('방문자 후기 더 보기 (+' + extra + '건)');
+    }
+    btn.addEventListener('click', function(){ expanded = !expanded; sync(); });
+    wrap.appendChild(btn);
+    cardsWrap.parentNode.insertBefore(wrap, cardsWrap.nextSibling);
+    sync();
+  })();
   filterBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       filterBtns.forEach(function(b){
