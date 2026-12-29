@@ -3199,5 +3199,72 @@ body.drawer-open{overflow:hidden}
   requestScrollFrame();
 })();
 </script>
+<!-- ===== GA4 전환 추적 (측정 ID 1줄만 입력하면 자동 작동) ===== -->
+<script>
+(function(){
+  // 👇 실사용 시 사장님 GA4 측정 ID를 입력하세요 (예: 'G-ABCDE12345')
+  var GA4_ID = '';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  if (GA4_ID) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA4_ID, { send_page_view: true });
+  }
+
+  // 공통 전환 이벤트 헬퍼 (나중에 메타 픽셀 fbq·카카오·네이버도 여기서 일괄 연결 가능)
+  window.trackEvent = function(eventName, params){
+    var payload = Object.assign({ page_path: location.pathname }, params || {});
+    if (GA4_ID && typeof window.gtag === 'function') {
+      window.gtag('event', eventName, payload);
+    } else if (window.location.search.indexOf('debug_track=1') !== -1) {
+      console.log('[trackEvent]', eventName, payload);
+    }
+    if (typeof window.fbq === 'function') {
+      window.fbq('trackCustom', eventName, payload);
+    }
+  };
+
+  // 1~5. 링크 클릭 기반 전환 이벤트 위임
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var id = a.id || '';
+    var cls = typeof a.className === 'string' ? a.className : '';
+    var label = (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 60);
+
+    if (href.indexOf('booking.naver.com') !== -1) {
+      window.trackEvent('click_naver_booking', { label: label, target_url: href });
+    } else if (href.indexOf('pf.kakao.com') !== -1) {
+      window.trackEvent('click_kakao_chat', { label: label, target_url: href });
+    } else if (href.indexOf('tel:') === 0) {
+      window.trackEvent('click_phone_call', { label: label, phone: href.replace('tel:', '') });
+    } else if (href.indexOf('instagram.com') !== -1 && (cls.indexOf('reel') !== -1 || a.closest('#reels'))) {
+      window.trackEvent('click_instagram_reel', { label: label, target_url: href });
+    } else if (id === 'copyQuote' || id === 'quoteCopy' || id === 'btnCopyQuote' || label.indexOf('복사') !== -1 && a.closest('#quote')) {
+      window.trackEvent('copy_quote_brief', { label: label });
+    } else if (id === 'quoteMail' || (href.indexOf('mailto:') === 0 && a.closest('#quote'))) {
+      window.trackEvent('click_quote_email', { label: label });
+    }
+  }, true);
+
+  // 6. 원데이클래스 계산기 사용 이벤트 (세션당 1회 중복 방지)
+  var calcTracked = false;
+  document.addEventListener('change', function(e){
+    if (calcTracked) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('#estimate, #calculator, .est-card, .calc-box')) {
+      calcTracked = true;
+      window.trackEvent('use_class_calculator', { field: t.id || t.name || 'control' });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
