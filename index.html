@@ -665,6 +665,7 @@ body.drawer-open{overflow:hidden}
   .hero-bottom{flex-direction:column;align-items:flex-start;gap:6px;padding-top:16px;padding-bottom:92px}
   .mist-toggle{top:92px;right:16px;font-size:.62rem;padding:7px 12px}
   .quick-scroll{display:none}
+  .pc-quick-rail{display:none!important}
   .mobile-bar{display:grid}
   .toast{bottom:88px}
   .site-footer{padding-bottom:104px}
@@ -684,8 +685,50 @@ body.drawer-open{overflow:hidden}
 .press-feature-embed .press-embed-lede{color:var(--brass-light,#d4b986);font-weight:500}
 .press-feature-embed .press-embed-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.82rem;color:var(--ivory);opacity:.88;text-decoration:none;border-bottom:1px solid rgba(181,150,99,.5);padding-bottom:3px;align-self:flex-start}
 .press-feature-embed .press-embed-link:hover{opacity:1;border-bottom-color:var(--brass)}
+/* v2.4 · Verified references sub-block */
+.refs-block{margin-top:clamp(56px,6.5vw,92px);padding-top:clamp(44px,5vw,72px);border-top:1px solid var(--hair)}
+.refs-head{margin-bottom:clamp(26px,3.2vw,42px)}
+.refs-head .sec-title{font-size:clamp(1.72rem,3vw,2.6rem)}
+.refs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.ref-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2vw,28px);background:var(--ivory);border:1px solid var(--hair);border-radius:2px;transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.ref-card:hover{background:var(--paper);border-color:rgba(181,150,99,.55);transform:translateY(-3px);box-shadow:0 24px 40px -32px rgba(36,30,27,.5)}
+.ref-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:26px}
+.ref-tag{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid rgba(181,150,99,.5);border-radius:999px;background:rgba(181,150,99,.1);color:#86683a;font-size:.63rem;font-weight:500;letter-spacing:.1em;line-height:1.4;text-transform:uppercase}
+.ref-date{flex:0 0 auto;font-size:.7rem;letter-spacing:.04em;color:var(--taupe);line-height:1.7;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ref-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.08rem,1.28vw,1.26rem);line-height:1.42;letter-spacing:-.012em;color:var(--ink)}
+.ref-card p{font-size:.84rem;line-height:1.76;color:var(--taupe);flex:1 1 auto}
+.ref-link{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:4px;font-size:.78rem;font-weight:500;letter-spacing:.02em;color:var(--ink);border-bottom:1px solid rgba(181,150,99,.55);padding-bottom:3px;transition:color .3s,border-color .3s}
+.ref-link span{display:inline-block;transition:transform .3s var(--ease)}
+.ref-link:hover{color:var(--brass);border-color:var(--brass)}
+.ref-link:hover span{transform:translateX(3px)}
+.ref-group-head{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:flex-end;gap:18px 48px;flex-wrap:wrap;margin-top:clamp(20px,2.4vw,34px);padding-top:clamp(30px,3.4vw,46px);border-top:1px dashed var(--hair)}
+.ref-group-head .eyebrow{margin-bottom:14px;font-size:.63rem}
+.ref-group-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.42rem,2.2vw,1.95rem);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.ref-group-desc{flex:1 1 320px;max-width:470px;margin:0;font-size:.88rem;line-height:1.8;color:var(--taupe)}
+.ref-note{grid-column:1 / -1;font-size:.82rem;color:var(--taupe);line-height:1.7}
+.ref-note a{color:var(--ink);border-bottom:1px solid rgba(181,150,99,.55);padding-bottom:2px;margin-left:4px;transition:color .3s,border-color .3s}
+.ref-note a:hover{color:var(--brass);border-color:var(--brass)}
+@media (max-width:1080px){
+  .refs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* v2.4 · PC-only quick rail (min-width:861px) */
+.pc-quick-rail{display:none}
+.pc-rail-item{position:relative;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--brass-light);border:1px solid rgba(214,190,147,.24);background:rgba(250,247,242,.05);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.pc-rail-item svg{width:18px;height:18px;display:block}
+.pc-rail-item:hover,.pc-rail-item:focus-visible{background:var(--brass);color:#1B1411;border-color:var(--brass);transform:translateX(-2px)}
+.pc-rail-item.is-primary{background:var(--brass);color:#1B1411;border-color:var(--brass-light)}
+.pc-rail-item.is-primary:hover,.pc-rail-item.is-primary:focus-visible{background:var(--brass-light);border-color:var(--brass-light)}
+.pc-rail-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);padding:7px 12px;border-radius:2px;background:var(--espresso);color:var(--ivory);border:1px solid rgba(214,190,147,.4);font-size:.74rem;font-weight:500;letter-spacing:.03em;line-height:1.2;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 12px 26px -14px rgba(15,10,8,.7);transition:opacity .25s,transform .3s var(--ease),visibility .25s}
+.pc-rail-tip::after{content:"";position:absolute;right:-4.5px;top:50%;width:7px;height:7px;background:var(--espresso);border-top:1px solid rgba(214,190,147,.4);border-right:1px solid rgba(214,190,147,.4);transform:translateY(-50%) rotate(45deg)}
+.pc-rail-item:hover .pc-rail-tip,.pc-rail-item:focus-visible .pc-rail-tip{opacity:1;visibility:visible;transform:translate(0,-50%)}
+@media (min-width:861px){
+  .pc-quick-rail{position:fixed;right:20px;bottom:132px;z-index:92;display:flex;flex-direction:column;align-items:center;gap:6px;padding:5px;border:1px solid rgba(214,190,147,.34);border-radius:999px;background:rgba(27,20,17,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 20px 44px -24px rgba(15,10,8,.65)}
+}
 @media (max-width:760px){
   .mobile-more-wrap{display:block}
+  .refs-grid{grid-template-columns:1fr}
+  .refs-head .sec-title{font-size:clamp(1.5rem,6.2vw,1.95rem)}
+  .refs-block .ref-card.is-mobile-hidden,.refs-block .ref-group-head.is-mobile-hidden,.refs-block .ref-note.is-mobile-hidden{display:none!important}
   .archive-grid.is-collapsed-mobile .case-card.is-mobile-hidden{display:none!important}
   .reviews-cards.is-collapsed-mobile .review-card:nth-child(n+3){display:none!important}
   .review-cards{grid-template-columns:1fr}
@@ -1618,6 +1661,175 @@ body.drawer-open{overflow:hidden}
         </a>
       </div>
     </div>
+
+    <!-- Verified References (v2.4) -->
+    <div class="refs-block" id="verifiedRefs" aria-labelledby="refsTitle">
+      <header class="sec-head split refs-head" data-reveal>
+        <div>
+          <p class="eyebrow">Verified References</p>
+          <h2 class="sec-title" id="refsTitle">확인 가능한 원문이 있는 레퍼런스</h2>
+        </div>
+        <p class="sec-desc">과장된 수치나 출처가 불분명한 소개는 제외하고, 방송사·기관·언론·공식 블로그에서 확인되는 기록만 정리했습니다.</p>
+      </header>
+
+      <div class="refs-grid" data-reveal>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">TV · KBS</span>
+            <time class="ref-date" datetime="2018-05-03">2018.05.03</time>
+          </div>
+          <h3>KBS 아침뉴스타임 ‘특별한 이색선물’</h3>
+          <p>배영순 대표가 카네이션 비누 제작 과정을 소개하고, 비누 베이스 온도와 제작 방법을 설명했습니다.</p>
+          <a class="ref-link" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=3643958" target="_blank" rel="noopener noreferrer">KBS 원문 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">TV · TV CHOSUN</span>
+            <time class="ref-date" datetime="2025-12-29">2025.12.29</time>
+          </div>
+          <h3>‘우리동네 건강왕’ 109회 황혜영 편</h3>
+          <p>황혜영 님이 라르크앙씨엘을 방문해 연말 캔들을 만드는 장면이 방송됐습니다. 방송 화면과 공방 공식 게시물로 확인한 기록입니다.</p>
+          <a class="ref-link" href="https://www.instagram.com/p/DS-AyC_iVAt/" target="_blank" rel="noopener noreferrer">공식 게시물 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">책자·공식 웹진 · 강남구</span>
+            <time class="ref-date" datetime="2023-11">2023.11</time>
+          </div>
+          <h3>강남라이프 ‘강남 클라쓰’</h3>
+          <p>강남구 소식지 강남라이프의 책자·웹진에서 라르크앙씨엘 공방과 캔들 만들기 원데이클래스를 촬영해 소개했습니다.</p>
+          <a class="ref-link" href="https://www.gangnam.go.kr/gangnamlife/2023/data/11/sub/class.html" target="_blank" rel="noopener noreferrer">강남라이프 원문 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">언론 보도 · 비즈월드</span>
+            <time class="ref-date" datetime="2025-11-04">2025.11.04</time>
+          </div>
+          <h3>“향기로 만드는 팀워크” 기업 워크숍 전문 공방</h3>
+          <p>기업 맞춤 워크숍, 출강형 프로그램과 로고·색상·테마를 반영한 대량 제작 사례가 소개됐습니다.</p>
+          <a class="ref-link" href="https://www.bizwnews.com/news/articleView.html?idxno=115160" target="_blank" rel="noopener noreferrer">기사 원문 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">라이브 콘텐츠 · SOOP</span>
+            <time class="ref-date" datetime="2025-10-19">2025.10.19</time>
+          </div>
+          <h3>SOOP BJ 누리 팬 선물 캔들 제작</h3>
+          <p>BJ 누리가 팬 한 명 한 명을 위한 캔들을 공방에서 만들고, 제작 과정을 라이브로 방송했습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/224046792778" target="_blank" rel="noopener noreferrer">공방 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">지역 언론 · 내일신문</span>
+            <time class="ref-date" datetime="2016-12-07">2016.12.07</time>
+          </div>
+          <h3>‘내 손으로 크리스마스 준비하기’ 공방 소개</h3>
+          <p>내일신문 지역판의 크리스마스 기획 기사에서 라르크앙씨엘 공방과 수제 캔들 활동이 소개됐습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/220880499571" target="_blank" rel="noopener noreferrer">게재 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">기업 콘텐츠 · 사보 촬영</span>
+            <time class="ref-date" datetime="2019-03-05">2019.03.05</time>
+          </div>
+          <h3>천연화장품 만들기 단체수업 사보 촬영</h3>
+          <p>참여자의 피부 상태에 맞는 재료를 고르고 천연화장품을 만드는 단체수업 과정이 기업 사보용으로 촬영됐습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/221480895274" target="_blank" rel="noopener noreferrer">촬영 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">언론 보도 · 비즈월드</span>
+            <time class="ref-date" datetime="2025-12-05">2025.12.05</time>
+          </div>
+          <h3>“향기 공방에서 이색 데이트” 원데이클래스 소개</h3>
+          <p>커플·친구·가족이 함께 만드는 체험형 데이트와 라르크앙씨엘의 캔들·비누 수업이 소개됐습니다.</p>
+          <a class="ref-link" href="https://www.bizwnews.com/news/articleView.html?idxno=117458" target="_blank" rel="noopener noreferrer">기사 원문 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">YouTube · 방문 콘텐츠</span>
+          </div>
+          <h3>빅마마 이혜정 선생님의 캔들 원데이클래스</h3>
+          <p>이혜정 선생님이 라르크앙씨엘을 방문해 캔들을 만드는 공방 시간을 영상으로 소개했습니다.</p>
+          <a class="ref-link" href="https://www.youtube.com/watch?v=8coOY9mtSzY" target="_blank" rel="noopener noreferrer">영상 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">추가 보도 · 메가경제</span>
+            <time class="ref-date" datetime="2025-12-05">2025.12.05</time>
+          </div>
+          <h3>“향기 공방에서 이색 데이트” 추가 보도</h3>
+          <p>비즈월드 기사와 같은 주제를 다룬 별도 매체 보도입니다. 공방명과 배영순 대표 인터뷰가 확인되며, 유사 보도임을 함께 표시합니다.</p>
+          <a class="ref-link" href="https://m.megaeconomy.co.kr/news/amp.html?ncode=1065585037274164" target="_blank" rel="noopener noreferrer">메가경제 원문 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">YouTube · 공방세상</span>
+            <time class="ref-date" datetime="2019-10-07">2019.10.07</time>
+          </div>
+          <h3>라르크앙씨엘 화과자비누 만들기</h3>
+          <p>공방세상 채널이 배영순 대표의 화과자비누 제작 모습을 촬영했으며, 설명란에 공방명과 주소를 명시했습니다.</p>
+          <a class="ref-link" href="https://www.youtube.com/watch?v=1e3GoevdGGg" target="_blank" rel="noopener noreferrer">영상 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">개인방송 · 아프리카TV</span>
+            <time class="ref-date" datetime="2020-10-28">2020.10.28</time>
+          </div>
+          <h3>마카롱비누·케이크캔들 개인방송 촬영</h3>
+          <p>아프리카TV BJ가 공방을 방문해 수업을 방송하고, 완성 작품을 시청자 추첨 선물로 준비한 기록입니다. BJ명은 공개 기록에 남아 있지 않습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/222128555535" target="_blank" rel="noopener noreferrer">공방 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+          <div class="ref-group-head">
+            <div>
+              <p class="eyebrow">Verified Collaboration Records</p>
+              <h3 class="ref-group-title">공식 기록으로 확인된 브랜드·굿즈 협업</h3>
+            </div>
+            <p class="ref-group-desc">협업사가 공개된 사례는 실명으로, 계약상 이름을 공개하지 않은 사례는 익명 상태 그대로 정리했습니다.</p>
+          </div>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">맞춤 제작 · 미진인터내셔널</span>
+            <time class="ref-date" datetime="2023-08-04">2023.08.04</time>
+          </div>
+          <h3>기업 로고 맞춤비누 반복 납품</h3>
+          <p>기업 로고 몰드를 별도로 제작하고 색상과 포장까지 맞춘 고객 증정용 비누를 1·2차에 걸쳐 납품했습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/223175168521" target="_blank" rel="noopener noreferrer">제작 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">공연 굿즈 · 루빈</span>
+            <time class="ref-date" datetime="2023-08-16">2023.08.16</time>
+          </div>
+          <h3>공연 관객을 위한 포토비누 굿즈</h3>
+          <p>기타리스트 루빈의 공연 이미지를 넣은 포토비누를 제작하고, 공연 방문객을 위한 선물로 포장했습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/223185564139" target="_blank" rel="noopener noreferrer">굿즈 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">화보 촬영 · 자동차 브랜드</span>
+            <time class="ref-date" datetime="2022-01-26">2022.01.26</time>
+          </div>
+          <h3>가족 캔들 체험 자동차 화보 촬영</h3>
+          <p>자동차 브랜드 화보팀이 공방에서 가족의 향초 만들기 장면을 촬영했습니다. 브랜드명은 공식 기록에서도 비공개로 표기됐습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/222632329314" target="_blank" rel="noopener noreferrer">촬영 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="ref-card">
+          <div class="ref-card-top">
+            <span class="ref-tag">펫 브랜드 콜라보 · 행사</span>
+            <time class="ref-date" datetime="2016-07-06">2016.07.06</time>
+          </div>
+          <h3>펫 블랙 프라이데이 천연 애견비누 협업</h3>
+          <p>펫 사업자와 아로마테라피 콜라보를 진행하고, 행사에서 천연 애견 샴푸비누와 바스솔트를 선보였습니다.</p>
+          <a class="ref-link" href="https://blog.naver.com/dudtns0313/220755421359" target="_blank" rel="noopener noreferrer">행사 기록 보기 <span aria-hidden="true">→</span></a>
+        </article>
+          <p class="ref-note">기업·기관 출강 현장은 별도 사례 페이지에서 확인할 수 있습니다. <a href="#archive">출강 사례 보기 <span aria-hidden="true">→</span></a></p>
+      </div>
+
+      <div class="mobile-more-wrap" id="refMoreWrap">
+        <button class="mobile-more-btn" id="refMoreBtn" type="button" aria-expanded="false">레퍼런스 더 보기 (+12건)</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1902,6 +2114,29 @@ body.drawer-open{overflow:hidden}
 </footer>
 
 <!-- ============ FIXED UI ============ -->
+<!-- v2.4 · PC-only quick rail (min-width:861px) -->
+<nav class="pc-quick-rail" id="pcQuickRail" aria-label="빠른 바로가기">
+  <a class="pc-rail-item is-primary" href="https://m.booking.naver.com/booking/6/bizes/359373/search" target="_blank" rel="noopener noreferrer" aria-label="네이버 예약">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.6 14.6l2.2 2.2 4.3-4.5"/></svg>
+    <span class="pc-rail-tip">네이버 예약</span>
+  </a>
+  <a class="pc-rail-item" href="https://pf.kakao.com/_nUxkxkxb" target="_blank" rel="noopener noreferrer" aria-label="카톡 문의">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <span class="pc-rail-tip">카톡 문의</span>
+  </a>
+  <a class="pc-rail-item" href="tel:050714036042" aria-label="전화 상담 0507-1403-6042">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    <span class="pc-rail-tip">전화</span>
+  </a>
+  <a class="pc-rail-item" href="https://www.instagram.com/larc_enciel_candle/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <span class="pc-rail-tip">인스타</span>
+  </a>
+  <a class="pc-rail-item" href="#quote" aria-label="견적 문의">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+    <span class="pc-rail-tip">견적 문의</span>
+  </a>
+</nav>
 <div class="quick-scroll" aria-label="빠른 스크롤">
   <button class="quick-btn" id="quickUp" type="button" aria-label="위로 빠르게 스크롤">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
@@ -2078,6 +2313,25 @@ body.drawer-open{overflow:hidden}
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     }
   });
+
+  /* ---------- PC quick rail (v2.4) ---------- */
+  (function initPcQuickRail(){
+    var rail = document.getElementById('pcQuickRail');
+    if(!rail) return;
+    Array.prototype.forEach.call(rail.querySelectorAll('a[href^="#"]'), function(link){
+      link.addEventListener('click', function(e){
+        var id = link.getAttribute('href').slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if(!target) return;
+        e.preventDefault();
+        var header = document.querySelector('.site-header');
+        var offset = header ? header.getBoundingClientRect().height + 8 : 86;
+        var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        try { history.replaceState(null, '', '#' + id); } catch(err){}
+      });
+    });
+  })();
 
   /* ---------- Mobile drawer ---------- */
   var menuToggle = document.getElementById('menuToggle');
@@ -2706,6 +2960,32 @@ body.drawer-open{overflow:hidden}
     btn.addEventListener('click', function(){ expanded = !expanded; sync(); });
     wrap.appendChild(btn);
     cardsWrap.parentNode.insertBefore(wrap, cardsWrap.nextSibling);
+    sync();
+  })();
+
+  /* ---------- Mobile refs collapse (v2.4) ---------- */
+  (function initRefsCollapse(){
+    var block = document.getElementById('verifiedRefs');
+    var wrap = document.getElementById('refMoreWrap');
+    var btn = document.getElementById('refMoreBtn');
+    if(!block || !wrap || !btn) return;
+    var cards = Array.prototype.slice.call(block.querySelectorAll('.ref-card'));
+    var extras = Array.prototype.slice.call(block.querySelectorAll('.ref-group-head, .ref-note'));
+    var LIMIT = 4;
+    var expanded = false;
+    function sync(){
+      var extra = Math.max(0, cards.length - LIMIT);
+      cards.forEach(function(c, idx){
+        c.classList.toggle('is-mobile-hidden', !expanded && idx >= LIMIT);
+      });
+      extras.forEach(function(el){
+        el.classList.toggle('is-mobile-hidden', !expanded && extra > 0);
+      });
+      wrap.style.display = extra === 0 ? 'none' : '';
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? '레퍼런스 접기' : ('레퍼런스 더 보기 (+' + extra + '건)');
+    }
+    btn.addEventListener('click', function(){ expanded = !expanded; sync(); });
     sync();
   })();
   filterBtns.forEach(function(btn){
