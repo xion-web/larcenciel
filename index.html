@@ -675,6 +675,15 @@ body.drawer-open{overflow:hidden}
 .mobile-more-wrap{display:none;margin-top:20px;text-align:center}
 .mobile-more-btn{width:100%;max-width:340px;padding:13px 20px;border:1px solid var(--brass);background:transparent;color:var(--ink);font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.02em;cursor:pointer;transition:background .25s,color .25s}
 .mobile-more-btn:hover{background:var(--brass);color:#fff}
+.press-feature-embed{background:var(--espresso);color:var(--ivory);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(181,150,99,.22)}
+.press-yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0e0b09;flex:0 0 auto}
+.press-yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.press-feature-embed .press-embed-copy{padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:10px}
+.press-feature-embed h3{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.72rem);font-weight:400;line-height:1.32;color:var(--ivory);margin:0}
+.press-feature-embed p{font-size:.9rem;line-height:1.68;color:rgba(250,247,242,.78);margin:0}
+.press-feature-embed .press-embed-lede{color:var(--brass-light,#d4b986);font-weight:500}
+.press-feature-embed .press-embed-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.82rem;color:var(--ivory);opacity:.88;text-decoration:none;border-bottom:1px solid rgba(181,150,99,.5);padding-bottom:3px;align-self:flex-start}
+.press-feature-embed .press-embed-link:hover{opacity:1;border-bottom-color:var(--brass)}
 @media (max-width:760px){
   .mobile-more-wrap{display:block}
   .archive-grid.is-collapsed-mobile .case-card.is-mobile-hidden{display:none!important}
@@ -1576,18 +1585,19 @@ body.drawer-open{overflow:hidden}
     </header>
 
     <div class="press-grid" data-reveal>
-      <a class="press-feature" href="https://www.youtube.com/watch?v=8coOY9mtSzY" target="_blank" rel="noopener" aria-label="빅마마 이혜정 선생님이 소개한 라르크앙씨엘 영상 보기">
-        <img src="photos/hero-workshop-1440.webp" alt="라르크앙씨엘 원데이클래스에서 꽃과 재료를 골라 캔들을 만드는 모습" width="1440" height="810" loading="lazy">
-        <div class="press-feature-copy">
-          <p class="ways-tag">Media Feature</p>
-          <h3>빅마마 이혜정 선생님이<br>소개한 라르크앙씨엘</h3>
-          <p>이색 데이트 코스로 즐긴 캔들 원데이클래스를 영상으로 만나보세요. 이혜정 선생님이 직접 방문해 라르크앙씨엘의 향기로운 공방 시간을 경험했습니다.</p>
-          <span class="play-row">
-            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 14 16" fill="currentColor"><path d="M1 1l12 7-12 7z"/></svg></span>
-            영상 보기
-          </span>
+      <article class="press-feature-embed" aria-labelledby="youtubeFeatureTitle">
+        <div class="press-yt-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/8coOY9mtSzY" title="빅마마 이혜정 선생님 유튜브에서 소개된 라르크앙씨엘" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
-      </a>
+        <div class="press-embed-copy">
+          <p class="ways-tag" style="color:#d4b986;margin:0">Media Feature</p>
+          <p class="press-embed-lede">이색 데이트 코스로 즐긴 캔들 원데이클래스를 영상으로 만나보세요.</p>
+          <h3 id="youtubeFeatureTitle">빅마마 이혜정 선생님이 소개한 라르크앙씨엘</h3>
+          <p>이혜정 선생님이 직접 방문해 라르크앙씨엘의 향기로운 공방 시간을 경험했습니다.</p>
+          <p>영상으로 먼저 만나보고, 강남 청담공방에서 나만의 향기로운 시간을 직접 경험해보세요.</p>
+          <a class="press-embed-link" href="https://www.youtube.com/watch?v=8coOY9mtSzY" target="_blank" rel="noopener">YouTube에서 크게 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
       <div class="press-list">
         <a class="press-item" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=3643958" target="_blank" rel="noopener">
