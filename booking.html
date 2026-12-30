@@ -1070,7 +1070,7 @@ html[lang="ja"] .ticket-title,html[lang="zh-Hant"] .ticket-title,html[lang="ko"]
               <span class="ct-value" id="ctValue">—</span>
               <span class="ct-sub" id="ctSub"></span>
               <span class="ct-note" data-i18n="cur_note">Approximate reference only — final payment in KRW.</span>
-              <span class="ct-rates" data-i18n="cur_rates_note">Reference rates · Dec 2026</span>
+              <span class="ct-rates">Reference rates · Dec 2026</span>
             </div>
 
             <p class="concierge-hint" id="conciergeHint"></p>
@@ -1360,14 +1360,22 @@ const ADDRESS_KO_COPY = '서울 강남구 삼성로135길 41 동주빌딩 302호
 const SAMPLE_CODE   = 'LEC-202701';
 const SAMPLE_EMAIL  = 'demo@example.com';
 
-/* 참고용 환산 환율 — 실제 결제는 원화(KRW) 기준. 2026년 12월 대략치 */
+/* 참고용 환산 환율 — 실제 결제는 원화(KRW) 기준.
+   · FX_FIXED: 고정 폴백 환율(2026년 12월 대략치). 네트워크 오류·CORS 실패·비정상 응답·값 누락 시 이 값을 그대로 사용.
+   · 정상이면 무료·API 키 없는 open.er-api.com(KRW 기준, 하루 1회 갱신)에서 받은 실시간 참고 환율로 아래 rate를 덮어쓴다. */
+const FX_FIXED = { USD: 1 / 1400, JPY: 1 / 9.1, TWD: 1 / 44, CNY: 1 / 195 };
 const CURRENCIES = {
-  KRW: { prefix: '₩',   rate: 1,       round: 1 },
-  USD: { prefix: '$',   rate: 1 / 1400, round: 1 },
-  JPY: { prefix: '¥',   rate: 1 / 9.1,  round: 10 },
-  TWD: { prefix: 'NT$', rate: 1 / 44,   round: 1 },
-  CNY: { prefix: 'CN¥', rate: 1 / 195,  round: 10 }
+  KRW: { prefix: '₩',   rate: 1,           round: 1 },
+  USD: { prefix: '$',   rate: FX_FIXED.USD, round: 1 },
+  JPY: { prefix: '¥',   rate: FX_FIXED.JPY, round: 10 },
+  TWD: { prefix: 'NT$', rate: FX_FIXED.TWD, round: 1 },
+  CNY: { prefix: 'CN¥', rate: FX_FIXED.CNY, round: 10 }
 };
+const FX_API_URL    = 'https://open.er-api.com/v6/latest/KRW'; /* 1 KRW = rates[cur] cur (무료·키 없음·Access-Control-Allow-Origin: *) */
+const FX_CACHE_KEY  = 'larcenciel_fx_v1';                      /* localStorage 캐시: { fetchedAt, date, rates } */
+const FX_TTL_MS     = 6 * 3600 * 1000;                         /* 6시간 지나면 다음 접속 시 백그라운드로 다시 받아옴 */
+const FX_TIMEOUT_MS = 8000;                                    /* 응답 없으면 중단하고 폴백 유지 */
+const FX_KRW_RANGE  = { USD: [500, 5000], JPY: [3, 50], TWD: [10, 300], CNY: [50, 1000] }; /* 1단위당 원화 허용 범위 — 밖이면 비정상 응답으로 무시 */
 const CUR_ORDER = ['KRW', 'USD', 'JPY', 'TWD', 'CNY'];
 
 const LOCALES   = { en: 'en-US', ja: 'ja-JP', zh: 'zh-TW', ko: 'ko-KR' };
@@ -2086,7 +2094,8 @@ const state = {
   ticketBooking: null, ticketSync: 'demo', ticketErrorMsg: '',
   cancelTarget: null,
   owner: { list: [], loaded: false, pin: '', filter: 'all', query: '', expanded: null, loading: false },
-  deskOpen: false
+  deskOpen: false,
+  fx: { live: false, date: '' }
 };
 
 /* ============ Tiny helpers ============ */
@@ -2132,6 +2141,119 @@ function totalText(total, from){
   if (state.lang === 'zh') return s + ' 起';
   if (state.lang === 'ko') return s + '~';
   return 'from ' + s;
+}
+
+/* ============ Live FX reference rates (free, keyless, auto-refresh) ============
+   접속 시 ① localStorage 캐시가 6시간 이내면 그 값 사용(API 호출 없음)
+          ② 없거나 오래됐으면 브라우저가 백그라운드로 open.er-api.com을 받아와 캐시 저장 → 금액·기준일 즉시 다시 렌더링
+          ③ 실패(네트워크·CORS·HTTP 오류·JSON 오류·값 누락·범위 밖)하면 고정 폴백(FX_FIXED) + 기존 안내 문구 유지.
+   실제 결제는 KRW 기준이라는 안내(.ct-note)는 별도로 그대로 유지된다. */
+function fxDateParts(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  return m ? { y: m[1], m: m[2], d: m[3] } : null;
+}
+function fxRateNoteText(){
+  if (state.fx && state.fx.live) {
+    const p = fxDateParts(state.fx.date);
+    if (p) {
+      if (state.lang === 'ja') return '参考レート · ' + p.y + '/' + p.m + '/' + p.d;
+      if (state.lang === 'zh') return '參考匯率 · ' + p.y + '/' + p.m + '/' + p.d;
+      if (state.lang === 'ko') return '참고 환율 · ' + p.y + '.' + p.m + '.' + p.d + ' 기준';
+      return 'Live ref · ' + p.y + '-' + p.m + '-' + p.d;
+    }
+  }
+  return t('cur_rates_note');
+}
+function renderRateNote(){
+  const el = document.querySelector('.ct-rates'); if (!el) return;
+  el.textContent = fxRateNoteText();
+  el.classList.toggle('is-live', !!(state.fx && state.fx.live));
+}
+function fxValidRates(rates){
+  if (!rates || typeof rates !== 'object') return null;
+  const out = {};
+  for (const cur in FX_KRW_RANGE) {
+    if (!Object.prototype.hasOwnProperty.call(FX_KRW_RANGE, cur)) continue;
+    const v = Number(rates[cur]);
+    if (!isFinite(v) || v <= 0) return null;
+    const krw = 1 / v;
+    if (krw < FX_KRW_RANGE[cur][0] || krw > FX_KRW_RANGE[cur][1]) return null;
+    out[cur] = v;
+  }
+  return out;
+}
+function fxSetRates(rates){
+  Object.keys(FX_KRW_RANGE).forEach(function(cur){ CURRENCIES[cur].rate = rates[cur]; });
+}
+function fxUseFallback(){
+  fxSetRates(FX_FIXED);
+  state.fx = { live: false, date: '' };
+}
+function fxRerenderAmounts(){
+  renderRateNote();
+  renderClasses(); renderConcierge(); renderCheckResult();
+  const tOverlay = document.getElementById('ticketOverlay');
+  if (state.ticketBooking && tOverlay && !tOverlay.hidden) renderTicket();
+  if (state.deskOpen) renderDesk();
+}
+function fxReadCache(){
+  try {
+    const c = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null');
+    if (!c || typeof c !== 'object') return null;
+    const rates = fxValidRates(c.rates);
+    const age = Date.now() - Number(c.fetchedAt || 0);
+    if (!rates || !fxDateParts(c.date) || !isFinite(age) || age < 0) return null;
+    return { rates: rates, date: c.date, fetchedAt: Number(c.fetchedAt), fresh: age < FX_TTL_MS };
+  } catch (e) { return null; }
+}
+function fxWriteCache(date, rates){
+  try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ fetchedAt: Date.now(), date: date, rates: rates })); } catch (e) {}
+}
+function fxRateDate(d){
+  let ms = NaN;
+  if (d && d.time_last_update_unix) ms = Number(d.time_last_update_unix) * 1000;
+  if (!isFinite(ms) && d && d.time_last_update_utc) ms = Date.parse(d.time_last_update_utc);
+  if (!isFinite(ms)) return '';
+  const iso = new Date(ms).toISOString().slice(0, 10);
+  return fxDateParts(iso) ? iso : '';
+}
+function fxFetchLive(){
+  if (typeof fetch !== 'function') return Promise.resolve(null);
+  let ctl = null, timer = null;
+  try { ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null; } catch (e) {}
+  if (ctl) timer = setTimeout(function(){ try { ctl.abort(); } catch (e) {} }, FX_TIMEOUT_MS);
+  const opts = ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' };
+  return fetch(FX_API_URL, opts).then(function(res){
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function(d){
+    if (!d || d.result !== 'success' || String(d.base_code || '').toUpperCase() !== 'KRW') throw new Error('bad payload');
+    const rates = fxValidRates(d.rates);
+    if (!rates) throw new Error('bad rates');
+    const date = fxRateDate(d) || new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    fxWriteCache(date, rates);
+    return { rates: rates, date: date, source: 'api' };
+  }).catch(function(err){
+    if (location.search.indexOf('debug_fx=1') !== -1) console.warn('[fx] live rates unavailable — keeping fixed fallback', err && err.message ? err.message : err);
+    return null;
+  }).then(function(out){ if (timer) clearTimeout(timer); return out; });
+}
+function fxApply(out){
+  fxSetRates(out.rates);
+  state.fx = { live: true, date: out.date };
+  fxRerenderAmounts();
+  if (location.search.indexOf('debug_fx=1') !== -1) console.log('[fx] live rates applied', out);
+}
+function fxInit(){
+  fxUseFallback();
+  const cached = fxReadCache();
+  if (cached && cached.fresh) {
+    fxSetRates(cached.rates);
+    state.fx = { live: true, date: cached.date };
+    if (location.search.indexOf('debug_fx=1') !== -1) console.log('[fx] cached live rates applied', cached);
+    return;
+  }
+  fxFetchLive().then(function(out){ if (out) fxApply(out); });
 }
 function guestsLabel(n){
   n = Number(n) || 1;
@@ -2306,6 +2428,7 @@ function applyLang(){
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
   $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.getAttribute('data-i18n-alt')); });
+  renderRateNote(); /* .ct-rates는 data-i18n을 쓰지 않고 이 함수가 실시간 기준일/폴백 문구를 직접 관리 */
   document.title = t('page_title');
   const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('page_desc'));
   $$('[data-lang]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-lang') === state.lang));
@@ -3456,6 +3579,7 @@ function bindEvents(){
 /* ============ Init ============ */
 function init(){
   loadPrefs();
+  fxInit();
   if (!STR[state.lang]) state.lang = 'en';
   ensureSampleSeed();
   const k = kstShift();
